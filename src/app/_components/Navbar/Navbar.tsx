@@ -1,110 +1,131 @@
 "use client";
-import Link from "next/link";
-import Button from "../ui/Button";
+import React from "react";
+import {
+  Navbar,
+  NavbarBrand,
+  NavbarContent,
+  NavbarItem,
+  NavbarMenuToggle,
+  NavbarMenu,
+  NavbarMenuItem,
+  Link,
+  Button,
+} from "@heroui/react";
 
 interface NavbarProps {
   variant?: "default" | "search" | "simple";
 }
 
-export default function Navbar({ variant = "default" }: NavbarProps) {
-  if (variant === "search") {
-    return (
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-8">
-              <nav className="flex space-x-6">
-                <Link
-                  href="/search"
-                  className="text-sm text-gray-700 hover:text-gray-900"
-                >
-                  Search
-                </Link>
-                <Link
-                  href="/filter"
-                  className="text-sm text-gray-700 hover:text-gray-900"
-                >
-                  Filter Users
-                </Link>
-                <Link
-                  href="/service"
-                  className="text-sm text-gray-700 hover:text-gray-900"
-                >
-                  Service
-                </Link>
-                <Link
-                  href="/login"
-                  className="text-sm text-gray-700 hover:text-gray-900"
-                >
-                  Login
-                </Link>
-              </nav>
-            </div>
-            <Button href="/register" size="sm">
-              Begin
-            </Button>
-          </div>
-        </div>
-      </header>
-    );
-  }
+export default function Nav({ variant = "default" }: NavbarProps) {
+  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
 
-  if (variant === "simple") {
-    return (
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex justify-between items-center h-16">
-            <Link href="/" className="text-lg font-medium text-black">
-              NutritionConnect
-            </Link>
-            <nav className="flex space-x-8">
-              <Link
-                href="/"
-                className="text-sm text-gray-700 hover:text-gray-900"
-              >
-                Home
-              </Link>
-              <Link
-                href="/account"
-                className="text-sm text-gray-700 hover:text-gray-900"
-              >
-                Account
-              </Link>
-            </nav>
-          </div>
-        </div>
-      </header>
-    );
-  }
+  const brand = (
+    <NavbarBrand>
+      <Link href="/" className="text-lg font-medium text-black">
+        NutritionConnect
+      </Link>
+    </NavbarBrand>
+  );
+
+  const navItems = {
+    default: [
+      { href: "/", label: "Home" },
+      { href: "/about", label: "About" },
+    ],
+    search: [
+      { href: "/search", label: "Search" },
+      { href: "/filter", label: "Filter Users" },
+      { href: "/service", label: "Service" },
+      { href: "/login", label: "Login" },
+    ],
+    simple: [
+      { href: "/", label: "Home" },
+      { href: "/about", label: "About" },
+      { href: "/account", label: "Account" },
+    ],
+  };
+
+  const buttons = {
+    default: (
+      <Button 
+        as={Link} 
+        href="/login" 
+        size="sm"
+        className="bg-green-600 hover:bg-green-700 text-white"
+      >
+        Login
+      </Button>
+    ),
+    search: (
+      <Button 
+        as={Link} 
+        href="/register" 
+        size="sm"
+        className="bg-green-600 hover:bg-green-700 text-white"
+      >
+        Begin
+      </Button>
+    ),
+    simple: ( <Button 
+      as={Link} 
+      href="/register" 
+      size="sm"
+      className="bg-green-600 hover:bg-green-700 text-white"
+    >
+      Register
+    </Button>),
+  };
 
   return (
-    <header className="bg-white border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex justify-between items-center h-16">
-          <Link href="/" className="text-lg font-medium text-black">
-            NutritionConnect
-          </Link>
-          <nav className="flex space-x-8 items-center">
-            <Link
-              href="/"
-              className="text-sm text-gray-700 hover:text-gray-900"
+    <Navbar 
+      shouldHideOnScroll 
+      className="bg-white border-b border-gray-200"
+      isMenuOpen={isMenuOpen}
+      onMenuOpenChange={setIsMenuOpen}
+    >
+      {brand}
+      
+      <NavbarContent className="sm:hidden">
+        <NavbarMenuToggle
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+        />
+      </NavbarContent>
+
+      <NavbarContent className="hidden sm:flex gap-6" justify="center">
+        {navItems[variant].map((item) => (
+          <NavbarItem key={item.href}>
+            <Link 
+              href={item.href} 
+              className="text-gray-700 hover:text-gray-900 text-sm"
             >
-              Home
+              {item.label}
             </Link>
-            <Link
-              href="/about"
-              className="text-sm text-gray-700 hover:text-gray-900"
+          </NavbarItem>
+        ))}
+      </NavbarContent>
+
+      <NavbarContent justify="end">
+      
+        {buttons[variant] && (
+          <NavbarItem>
+            {buttons[variant]}
+          </NavbarItem>
+        )}
+      </NavbarContent>
+
+      <NavbarMenu>
+        {navItems[variant].map((item) => (
+          <NavbarMenuItem key={item.href}>
+            <Link 
+              href={item.href} 
+              className="w-full text-gray-700"
+              onClick={() => setIsMenuOpen(false)}
             >
-              About
+              {item.label}
             </Link>
-            <Link href="/login">
-              <button className="bg-green-600 hover:bg-green-700 text-white text-sm px-4 py-2 rounded-md transition-colors">
-                Login
-              </button>
-            </Link>
-          </nav>
-        </div>
-      </div>
-    </header>
+          </NavbarMenuItem>
+        ))}
+      </NavbarMenu>
+    </Navbar>
   );
 }

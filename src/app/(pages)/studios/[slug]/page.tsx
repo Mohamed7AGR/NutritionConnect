@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
+import Nav from "@/app/_components/Navbar/Navbar"
 
 interface StudioPageProps {
   params: {
@@ -10,24 +11,7 @@ interface StudioPageProps {
 export default function StudioDetailPage({ params }: StudioPageProps) {
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Navbar */}
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-5xl mx-auto px-6 py-4">
-          <div className="flex justify-between items-center">
-            <Link href="/" className="text-xl font-semibold text-black">
-              NutritionConnect
-            </Link>
-            <nav className="flex space-x-8">
-              <Link href="/" className="text-black hover:text-gray-600">
-                Home
-              </Link>
-              <Link href="/account" className="text-black hover:text-gray-600">
-                Account
-              </Link>
-            </nav>
-          </div>
-        </div>
-      </header>
+    <Nav variant="simple"/>
 
       <div className="max-w-4xl mx-auto px-6 py-8">
         

@@ -151,5 +151,6 @@ export default function StudiosPage() {
         </div>
       </div>
     </div>
+    
   );
 }

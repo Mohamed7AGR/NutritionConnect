@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "Connect with certified nutritionists, wellness coaches, and health clinics in your area.",
 };
-
+import {Providers} from "./providers";
 export default function RootLayout({
   children,
 }: {
@@ -14,7 +14,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body suppressHydrationWarning={true}>{children}</body>
+      <body suppressHydrationWarning={true}><Providers>
+          {children}
+        </Providers></body>
     </html>
   );
 }
