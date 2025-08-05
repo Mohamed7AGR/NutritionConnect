@@ -34,23 +34,13 @@ export default function RegisterPage() {
               >
                 Register as Attendee
               </button>
-              {/* <button
-                onClick={() => setActiveTab("eligts")}
-                className={`py-3 px-6 text-sm font-medium border-b-2 transition-colors ${
-                  activeTab === "eligts"
-                    ? "border-green-500 text-green-600"
-                    : "border-transparent text-gray-500 hover:text-gray-700"
-                }`}
-              >
-                Eligts
-              </button> */}
             </div>
           </div>
 
           {/* Tab Content */}
           {activeTab === "studio" && (
             <div className="max-w-lg mx-auto">
-              {/* Left Column - Register as Studio */}
+              {/*  Register as Studio */}
               <div className="">
                 <h2 className="text-2xl font-bold text-black mb-8 text-center">
                   Register as Studio
@@ -201,65 +191,6 @@ export default function RegisterPage() {
               </div>
             </div>
           )}
-
-          {/* {activeTab === "eligts" && (
-            <div className="text-center py-12">
-              <div className="max-w-md mx-auto">
-                <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <svg
-                    className="w-10 h-10 text-green-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                </div>
-                <h2 className="text-2xl font-bold text-black mb-4">
-                  Eligibility Requirements
-                </h2>
-                <div className="text-left space-y-4 bg-gray-100 border-green-300 rounded-lg p-6">
-                  <div className="flex items-start">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                    <p className="text-gray-700">
-                      Must be a licensed nutrition professional or certified
-                      wellness coach
-                    </p>
-                  </div>
-                  <div className="flex items-start">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                    <p className="text-gray-700">
-                      Have valid business registration and insurance
-                    </p>
-                  </div>
-                  <div className="flex items-start">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                    <p className="text-gray-700">
-                      Minimum 2 years of experience in nutrition or wellness
-                      field
-                    </p>
-                  </div>
-                  <div className="flex items-start">
-                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                    <p className="text-gray-700">
-                      Agree to platform terms and conditions
-                    </p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => setActiveTab("studio")}
-                  className="mt-6 px-8 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium"
-                >
-                  Continue to Registration
-                </button>
-              </div>
-            </div>
-          )} */}
         </div>
       </div>
     </div>
